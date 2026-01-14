@@ -1,0 +1,19 @@
+<div class="layout">
+  <aside class="sidebar">
+    <h2>Angular Mastery Lab</h2>
+
+    <a routerLink="/signals" routerLinkActive="active">Signals</a>
+    <a routerLink="/rxjslab" routerLinkActive="active">RxJS</a>
+    <a routerLink="/forms" routerLinkActive="active">Forms</a>
+    <a routerLink="/routing" routerLinkActive="active">Routing</a>
+    <a routerLink="/state" routerLinkActive="active">State</a>
+    <a routerLink="/directives" routerLinkActive="active">Directives</a>
+     <div class="cart">
+    🛒 Cart <span class="count">{{cart.count()}}</span>
+     </div>
+  </aside>
+   
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

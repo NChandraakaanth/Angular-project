@@ -1,0 +1,17 @@
+<h1>RxJS FakeStore API Lab</h1>
+<!-- 
+<input
+  type="text"
+  placeholder="Search products..."
+  (input)="search($any($event.target).value)"
+> -->
+<!-- 
+<p *ngIf="loading">Loading...</p> -->
+
+<div class="grid">
+  <div class="card" *ngFor="let p of products">
+    <img [src]="p.image" alt="">
+    <h4>{{ p.title }}</h4>
+    <p>₹ {{ p.price }}</p>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<h1>Forms Lab</h1>
+
+<h2>Template Driven Form</h2>
+<form #f="ngForm" (ngSubmit)="submitTemplate()">
+  <input type="text" name="name" [(ngModel)]="user.name" required placeholder="Name">
+  <input type="email" name="email" [(ngModel)]="user.email" required placeholder="Email">
+  <button type="submit" [disabled]="f.invalid">Submit</button>
+</form>
+
+<hr>
+
+<h2>Reactive Form</h2>
+<form [formGroup]="reactiveForm" (ngSubmit)="submitReactive()">
+  <input type="text" formControlName="username" placeholder="Username">
+  <div *ngIf="reactiveForm.controls.username.touched && reactiveForm.controls.username.invalid">
+    Username must be at least 4 characters
+  </div>
+
+  <input type="password" formControlName="password" placeholder="Password">
+  <div *ngIf="reactiveForm.controls.password.touched && reactiveForm.controls.password.invalid">
+    Password must be at least 6 characters
+  </div>
+
+  <button type="submit" [disabled]="reactiveForm.invalid">Submit</button>
+</form>

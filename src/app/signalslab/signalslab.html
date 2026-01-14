@@ -1,0 +1,26 @@
+
+<h1>Signal Behaviour</h1>
+<h3>Count: {{ counter() }}</h3>
+
+<button (click)="increase()">Increase</button>
+<button (click)="decrease()">Decrease</button>
+<button (click)="reset()">Reset</button>
+
+<h3>Double Count: {{ DoubleCount() }}</h3>
+
+<hr>
+
+<h1>Signals In Forms (Todo App)</h1>
+
+<input type="text" placeholder="Enter your task" #taskDetails>
+<button (click)="addTask(taskDetails.value); taskDetails.value=''">Add</button>
+
+<ul>
+  <li *ngFor="let t of todos()">
+    <input type="checkbox" [checked]="t.completed" (change)="toggleTask(t.id)">
+    <span [style.textDecoration]="t.completed ? 'line-through' : 'none'">
+      {{ t.task }}
+    </span>
+    <button (click)="removeTask(t.id)">❌</button>
+  </li>
+</ul>
